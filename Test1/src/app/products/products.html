@@ -1,0 +1,31 @@
+<div class="filter">
+  <button (click)="filterCategory('All')">All</button>
+  <button (click)="filterCategory('Bike')">Bikes</button>
+  <button (click)="filterCategory('Accessories')">Accessories</button>
+</div>
+
+<div class="products">
+
+  <div class="product-card"
+       *ngFor="let item of products"
+       [hidden]="selectedCategory!='All' && item.category!=selectedCategory">
+
+    <img [src]="item.image">
+
+    <h3>{{ item.name }}</h3>
+
+    <p>Price: ₱{{ item.price }}</p>
+
+    <p *ngIf="item.available; else outStock" class="available">
+      Available
+    </p>
+
+    <ng-template #outStock>
+      <p class="out">Out of Stock</p>
+    </ng-template>
+
+    <button (click)="addToCart(item)">Add to Cart</button>
+
+  </div>
+
+</div>

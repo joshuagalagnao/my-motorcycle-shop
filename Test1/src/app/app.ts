@@ -1,13 +1,21 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './navbar/navbar';
+import { Component } from '@angular/core';
+import { Products } from './products/products';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent],
+  standalone: true,
+  imports: [Products],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Test1');
+
+  cartCount = 0;
+  totalPrice = 0;
+
+  updateCart(data: any) {
+    this.cartCount = data.count;
+    this.totalPrice = data.total;
+  }
+
 }
